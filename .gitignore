@@ -1,0 +1,26 @@
+# Office temp files
+~.docx
+
+# macOS
+.DS_Store
+
+# Node
+node_modules/
+dist/
+.env
+
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# Editors
+.vscode/
+.idea/
+
+# Ignore coverage
+Trabfarma/PopFarmaApp/coverage/
+
+# Ignore docs
+*.docx
+*.zip
