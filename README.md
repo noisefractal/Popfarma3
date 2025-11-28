@@ -1,201 +1,84 @@
-1. Pré-requisitos (antes de abrir o VS Code)
-1.1. Instalar Node.js
-Acesse o site oficial do Node.js.
+# PopFarmaApp
 
+Aplicativo mobile de farmácia feito em **React Native + Expo**, usando **Supabase** como backend (banco de dados + storage de imagens + API's).
 
-Baixe a versão LTS (Long Term Support).
+---
 
+## 1. Pré-requisitos
 
-Instale normalmente (next, next, finish).
+Antes de tentar rodar o app, instale:
 
+1. **Node.js (LTS)**  
+   - Baixe do site oficial do Node.js (versão LTS).  
+   - Depois de instalar, confirme no terminal:
+     ```bash
+     node -v
+     npm -v
+     ```
 
-Depois, confirme no terminal:
-node -v
-npm -v
+2. **pasta .zip**
 
-Se aparecerem versões (por ex. v20 e 10), está ok.
-1.2. Instalar VS Code
-Baixe e instale o Visual Studio Code.
+- Extraia o .zip em uma pasta (por exemplo: C:\Users\seu_usuario\PopFarmaApp).
 
+3. **VS Code**  
+   - É o editor utilizado para abrir e editar o projeto.
+   - No VS Code:
 
-Extensões recomendadas:
+File > Open Folder...
 
+Selecione a pasta do projeto.  
 
-TypeScript React (TSX)
+4. **Expo / Ambiente React Native**
+   - No celular Android/iOS, instale o app **Expo Go** na loja.
+   - No PC, você pode usar:
+     - um **emulador Android** (Android Studio), ou  
+     - o próprio celular, lendo o QR Code do Expo.
 
+5. **No terminal integrado do VS Code:**
 
-Expo Tools / React Native Tools
+cd <NOME-DA-PASTA-DO-PROJETO> (PopFarmaApp)
 
-1.3. Instalar o app Expo Go no celular
-No seu celular:
-Abra a App Store (iOS) ou Play Store (Android)
+6. **Instalar as dependências (node_modules)**
+   - npm install
 
+7. **Como rodar o aplicativo (Expo)**
+7. 1. **Iniciar o servidor do Expo**
 
-Procure por “Expo Go”
-
-
-Instale
-
-
-É esse app que vai abrir o seu projeto quando você escanear o QR Code do expo start.
-2. Preparar o projeto localmente
-Como reimportar (usar o arquivo de volta no Supabase)
-2.1. Ajustar o arquivo antes
-Se você quiser usar o CSV pra inserir dados de volta no Supabase:
-Garanta que a primeira linha do CSV é o nome das colunas:
-
-
-Ex.: id,name,cnpj,contact_phone,contact_email
-
-
-Confira se:
-
-
-Os tipos batem (número onde é número, texto onde é texto).
-
-
-Se tiver id auto-incremento, normalmente você não precisa mandar esse campo ao inserir novos registros (pode remover a coluna id se quiser deixar o banco gerar).
-
-
-3.2. Importar de volta
-No painel Supabase, vá em Table Editor.
-
-
-Clique na tabela onde quer jogar o CSV (ex.: products).
-
-
-Na parte de cima, procure algo como Import data ou Insert row from file.
-
-
-Selecione o CSV.
-
-
-Mapeie as colunas:
-
-
-Confirme que cada coluna do CSV está ligada à coluna certa da tabela.
-
-
-Confirme a importação.
-
-2.1. Baixar ou copiar o projeto
-GitHub:
-git clone  https://github.com/noisefractal/Popfarma3
-
-
-
-Se você já tem uma pasta zip:
-Extraia o .zip em alguma pasta (por exemplo Documentos/PopFarmaApp).
-
-
-2.2. Entrar na pasta do projeto (cd)
-Abra o terminal (ou o terminal do próprio VS Code) e navegue até a pasta do projeto.
-Exemplo:
-cd caminho/para/sua/pasta/PopFarmaApp
-
-
-Esse passo é essencial: se você rodar npm install no lugar errado, não vai instalar as dependências do projeto.
-
-3. Instalando os node_modules (dependências)
-Você já tem um package.json que contém todas as dependências (React, React Native, Expo, Supabase, React Navigation, etc.).
-3.1. Comando para instalar tudo
-Dentro da pasta do projeto (já com o cd certo):
-npm install
-
-4. Configurando o Supabase (variáveis de ambiente)
-Você já tem @supabase/supabase-js no package.json, então em algum lugar do projeto você deve ter algo tipo:
-import { createClient } from '@supabase/supabase-js';
-
-const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-
-5. Rodando o projeto com Expo
-5.1. Iniciar o servidor do Expo
-No terminal, ainda na pasta do projeto:
-npm start
-
-ou, equivalente:
+Na pasta do projeto(no terminal):
 npx expo start
 
-Isso vai:
-Abrir a interface do Expo no terminal (ou no navegador)
 
+Isso vai abrir o Metro Bundler (servidor de desenvolvimento) no terminal e/ou no navegador (localhost:19002).
 
-Mostrar um QR Code
+7. 2. **Rodar no celular (Expo Go)**
 
+Com o Metro Bundler rodando, você verá um QR Code no terminal ou no navegador.
 
-5.2. Abrir o app no celular com Expo Go
-Certifique-se de que o PC e o celular estão na mesma rede Wi-Fi.
+No celular:
 
-
-Abra o app Expo Go no celular.
-
-
-No Android: use a opção de scan QR code dentro do próprio app.
- No iOS: você pode usar a câmera para ler o QR code.
-
-
-Ao escanear o QR code, o Expo Go vai:
-
-
-Baixar o bundle do seu app
-
-
-Rodar o PopFarmaApp no próprio celular
-
-
-6. Documentação.
- Pré-requisitos
-Node.js (versão LTS)
-
-
-npm (instalado junto com o Node)
-
-
-VS Code
-
-
-App Expo Go instalado no celular (App Store / Play Store)
-
-Instalando dependências
-# Instalar todas as dependências listadas em package.json
-npm install
-
-Isso vai criar a pasta node_modules automaticamente.
- Configurando Supabase
-Acesse o painel do Supabase.
-
-
-Vá em Project Settings → API.
-
-
-Copie:
-
-
-Project URL
-
-
-anon public key
-
-
-Crie um arquivo .env na raiz do projeto com:
-
-
-EXPO_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
-EXPO_PUBLIC_SUPABASE_ANON_KEY=chave_anon_publica_aqui
- Rodando o projeto
-# Iniciar o servidor do Expo
-npm start
-# ou
-npx expo start
-
-Um QR Code será exibido.
-
-
-Com o app Expo Go no celular:
-
+Abra o app Expo Go.
 
 Escaneie o QR Code.
 
+O app será carregado no seu celular.
+8. **Para acessar o servidor do SupaBase**
+só precisa da URL supabase e do SUPABASE_ANON_KEY. 
 
-O app será carregado no dispositivo.
+Tudo já está configurado no: **// src/supabaseClient.ts** caso crie outro servidor será necessário substituir as informações.
+import { createClient } from '@supabase/supabase-js';
+
+export const SUPABASE_URL = 'https://xfevueceqrmuordfaqfc.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhmZXZ1ZWNlcXJtdW9yZGZhcWZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM1MTQ0NzksImV4cCI6MjA3OTA5MDQ3OX0.V10XwO6ELg6K4L2Uq8JUvrbF53whQieW_NrJWGeh_rE';
+if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+  console.warn('⚠️ SUPABASE_URL ou SUPABASE_ANON_KEY não configurados em src/supabaseClient.ts');
+}
+
+export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+Também vou deixar disponível os arquivos para baixar os dados do SupaBase.
+
+
+
+**Em caso de erro na hora de criar a conta utilize a conta de teste:**
+Email: popfarma@gmail.com 
+senha: 123456
